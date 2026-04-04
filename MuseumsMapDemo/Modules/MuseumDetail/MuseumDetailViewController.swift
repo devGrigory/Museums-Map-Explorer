@@ -16,7 +16,7 @@ final class MuseumDetailViewController: UIViewController {
     // MARK: UI Components
     private let titleLabel: UILabel = {
         let label = UILabel()
-        label.font = .preferredFont(forTextStyle: .title2)
+        label.font = Constants.Detail.titleFont
         label.numberOfLines = 0
         label.textColor = .label
         return label
@@ -24,7 +24,7 @@ final class MuseumDetailViewController: UIViewController {
     
     private let subtitleLabel: UILabel = {
         let label = UILabel()
-        label.font = .preferredFont(forTextStyle: .subheadline)
+        label.font = Constants.Detail.subtitleFont
         label.numberOfLines = 0
         label.textColor = .secondaryLabel
         return label
@@ -56,13 +56,13 @@ final class MuseumDetailViewController: UIViewController {
         view.addSubviews(titleLabel, subtitleLabel)
         
         titleLabel.snp.makeConstraints { make in
-            make.top.equalTo(view.safeAreaLayoutGuide).offset(16)
-            make.leading.trailing.equalToSuperview().inset(16)
+            make.top.equalTo(view.safeAreaLayoutGuide).offset(Constants.Detail.topOffset)
+            make.leading.trailing.equalToSuperview().inset(Constants.Detail.horizontalInset)
         }
         
         subtitleLabel.snp.makeConstraints { make in
-            make.top.equalTo(titleLabel.snp.bottom).offset(8)
-            make.leading.trailing.equalToSuperview().inset(16)
+            make.top.equalTo(titleLabel.snp.bottom).offset(Constants.Detail.verticalSpacing)
+            make.leading.trailing.equalToSuperview().inset(Constants.Detail.horizontalInset)
         }
     }
     

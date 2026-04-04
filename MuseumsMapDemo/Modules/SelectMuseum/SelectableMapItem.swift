@@ -33,33 +33,6 @@ protocol MuseumRepository {
 final class MockMuseumRepository: MuseumRepository {
     
     func fetchMuseums() -> Single<[SelectableMapItem]> {
-        let items: [SelectableMapItem] = [
-            MockMapItem(id: 1,
-                        lat: 59.940006,
-                        lng: 30.313497,
-                        name: "State Hermitage Museum"),
-            
-            MockMapItem(id: 2,
-                        lat: 59.939832,
-                        lng: 30.314560,
-                        name: "Winter Palace (Hermitage Complex)"),
-            
-            MockMapItem(id: 3,
-                        lat: 59.954111,
-                        lng: 30.355391,
-                        name: "Russian Museum"),
-            
-            MockMapItem(id: 4,
-                        lat: 59.949463,
-                        lng: 30.316232,
-                        name: "Peter and Paul Fortress Museum"),
-            
-            MockMapItem(id: 5,
-                        lat: 59.932784,
-                        lng: 30.343044,
-                        name: "Fabergé Museum")
-        ]
-        
-        return .just(items).delay(.milliseconds(200), scheduler: MainScheduler.instance)
+        return .just(Constants.MockData.museums)
     }
 }

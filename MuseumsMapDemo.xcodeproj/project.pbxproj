@@ -33,6 +33,7 @@
 		C97FBBFE2F7FB9CD00F51F9D /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBFA2F7FB9CD00F51F9D /* SceneDelegate.swift */; };
 		C9FE450F2F802780001EB06A /* Differentiator in Frameworks */ = {isa = PBXBuildFile; productRef = C9FE450E2F802780001EB06A /* Differentiator */; };
 		C9FE45112F802780001EB06A /* RxDataSources in Frameworks */ = {isa = PBXBuildFile; productRef = C9FE45102F802780001EB06A /* RxDataSources */; };
+		C9FE45142F80DDD0001EB06A /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9FE45132F80DDCE001EB06A /* Constants.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -57,6 +58,7 @@
 		C97FBBF72F7FB9CD00F51F9D /* SelectMuseumCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectMuseumCoordinator.swift; sourceTree = "<group>"; };
 		C97FBBF92F7FB9CD00F51F9D /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		C97FBBFA2F7FB9CD00F51F9D /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		C9FE45132F80DDCE001EB06A /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -134,6 +136,7 @@
 				C97FBBFF2F7FB9CD00F51F9D /* Modules */,
 				C95684E92F7FF9B50081CE5F /* Factories */,
 				C97FBBF02F7FB9CD00F51F9D /* Extensions */,
+				C9FE45122F80DDC4001EB06A /* Constants */,
 				C95684EA2F7FF9CE0081CE5F /* Resources */,
 				C97FBBC82F7FB9CD00F51F9D /* Info.plist */,
 			);
@@ -202,6 +205,14 @@
 				C97FBBDA2F7FB9CD00F51F9D /* MuseumMapManager.swift */,
 			);
 			path = Map;
+			sourceTree = "<group>";
+		};
+		C9FE45122F80DDC4001EB06A /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				C9FE45132F80DDCE001EB06A /* Constants.swift */,
+			);
+			path = Constants;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -301,6 +312,7 @@
 				C97FBBDD2F7FB9CD00F51F9D /* BottomSheetFactory.swift in Sources */,
 				C97FBBF12F7FB9CD00F51F9D /* UIView+Extension.swift in Sources */,
 				C97FBBE12F7FB9CD00F51F9D /* SelectMuseumViewModel.swift in Sources */,
+				C9FE45142F80DDD0001EB06A /* Constants.swift in Sources */,
 				C97FBBE32F7FB9CD00F51F9D /* SelectableMapItem.swift in Sources */,
 				C97FBBDB2F7FB9CD00F51F9D /* MuseumMapManager.swift in Sources */,
 			);

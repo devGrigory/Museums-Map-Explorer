@@ -11,25 +11,6 @@ import RxRelay
 import YandexMapsMobile
 import Foundation
 
-struct Constants {
-
-    // Map gestures
-    static let requiredTapNumbers: Int = 2
-
-    // Zoom / map tuning
-    static let defaultMultiplier: Float = 1.0
-    static let multiplierStep: Float = 0.1
-    static let selectedPointOffsetMeters: Double = 150
-    
-    static let mapWidthDegrees: Double = 360.0
-    static let mapHeightDegrees: Double = 180.0
-
-    // UI
-    static let bottomSheetHeight: CGFloat = 300
-    
-    static let museumIconName = "building.columns.fill"
-}
-
 // MARK: - Map Manager Delegate
 protocol MuseumMapManagerDelegate: AnyObject {
     func didSelectStore(_ store: SelectableMapItem)
@@ -44,7 +25,7 @@ final class SelectMuseumViewController: UIViewController {
     private let factory: BottomSheetFactory = BottomSheetFactoryImpl()
     
     private let disposeBag = DisposeBag()
-    private var multiplier: Float = Constants.defaultMultiplier
+    private var multiplier: Float = Constants.Map.defaultMultiplier
     private var bottomConstraint: Constraint?
     private var selectedPoint: YMKPoint?
     
@@ -112,7 +93,7 @@ final class SelectMuseumViewController: UIViewController {
                 self.selectedPoint = point
                 
                 if self.multiplier == 1.0 {
-                    self.multiplier += Constants.multiplierStep
+                    self.multiplier += Constants.Map.multiplierStep
                 }
                 
                 self.mapManager.setupLocations(point: point, multiplier: self.multiplier)
@@ -152,7 +133,7 @@ final class SelectMuseumViewController: UIViewController {
             case .selectItem(let store):
                 DispatchQueue.main.async {
                     if self.multiplier == 1.0 {
-                        self.multiplier += Constants.multiplierStep
+                        self.multiplier += Constants.Map.multiplierStep
                     }
                     self.mapManager.setupLocations(point: YMKPoint(latitude: store.lat, longitude: store.lng),
                                                    multiplier: self.multiplier)
@@ -193,12 +174,12 @@ final class SelectMuseumViewController: UIViewController {
         
         let zoom = map.cameraPosition.zoom
         
-        let metersPerPixel = 156543.03392 *
-        cos(point.latitude * .pi / 180) /
+        let metersPerPixel = Constants.Map.Math.earthCircumferenceMeters *
+        cos(point.latitude * .pi / Constants.Map.heightDegrees) /
         pow(2.0, Double(zoom))
         
         let metersOffset = Double(offsetY) * metersPerPixel
-        let latitudeOffset = metersOffset / 111_320.0
+        let latitudeOffset = metersOffset / Constants.Map.Math.metersPerDegreeLat
         
         return YMKPoint(
             latitude: point.latitude + latitudeOffset,
@@ -208,7 +189,7 @@ final class SelectMuseumViewController: UIViewController {
     
     func placemarkWillMoveToCenter(store: SelectableMapItem?, height: Int) {
         if multiplier == 1.0 {
-            multiplier += Constants.multiplierStep
+            multiplier += Constants.Map.multiplierStep
         }
         guard let store = store else { return }
         let point = YMKPoint(latitude: store.lat, longitude: store.lng)
