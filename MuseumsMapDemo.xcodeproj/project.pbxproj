@@ -1,0 +1,609 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C95684E72F7FF9570081CE5F /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = C95684E62F7FF9570081CE5F /* SnapKit */; };
+		C95684ED2F7FFA740081CE5F /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = C95684EC2F7FFA740081CE5F /* RxCocoa */; };
+		C95684EF2F7FFA740081CE5F /* RxRelay in Frameworks */ = {isa = PBXBuildFile; productRef = C95684EE2F7FFA740081CE5F /* RxRelay */; };
+		C95684F12F7FFA740081CE5F /* RxSwift in Frameworks */ = {isa = PBXBuildFile; productRef = C95684F02F7FFA740081CE5F /* RxSwift */; };
+		C95684F72F7FFDB60081CE5F /* SystemConfiguration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C95684F62F7FFDB60081CE5F /* SystemConfiguration.framework */; };
+		C95684F92F7FFDDA0081CE5F /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C95684F82F7FFDDA0081CE5F /* CoreLocation.framework */; };
+		C95684FB2F7FFDE90081CE5F /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C95684FA2F7FFDE90081CE5F /* CoreMotion.framework */; };
+		C95684FD2F7FFDF40081CE5F /* DeviceCheck.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C95684FC2F7FFDF40081CE5F /* DeviceCheck.framework */; };
+		C95685032F8022710081CE5F /* YandexMapsMobile in Frameworks */ = {isa = PBXBuildFile; productRef = C95685022F8022710081CE5F /* YandexMapsMobile */; };
+		C97FBBD32F7FB9CD00F51F9D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C97FBBC72F7FB9CD00F51F9D /* Assets.xcassets */; };
+		C97FBBD52F7FB9CD00F51F9D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = C97FBBCA2F7FB9CD00F51F9D /* LaunchScreen.storyboard */; };
+		C97FBBD82F7FB9CD00F51F9D /* SelectMuseumViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBD72F7FB9CD00F51F9D /* SelectMuseumViewController.swift */; };
+		C97FBBDB2F7FB9CD00F51F9D /* MuseumMapManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBDA2F7FB9CD00F51F9D /* MuseumMapManager.swift */; };
+		C97FBBDD2F7FB9CD00F51F9D /* BottomSheetFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBDC2F7FB9CD00F51F9D /* BottomSheetFactory.swift */; };
+		C97FBBDF2F7FB9CD00F51F9D /* SelectionBottomSheetController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBDE2F7FB9CD00F51F9D /* SelectionBottomSheetController.swift */; };
+		C97FBBE12F7FB9CD00F51F9D /* SelectMuseumViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBE02F7FB9CD00F51F9D /* SelectMuseumViewModel.swift */; };
+		C97FBBE32F7FB9CD00F51F9D /* SelectableMapItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBE22F7FB9CD00F51F9D /* SelectableMapItem.swift */; };
+		C97FBBE72F7FB9CD00F51F9D /* MuseumDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBE62F7FB9CD00F51F9D /* MuseumDetailViewController.swift */; };
+		C97FBBE92F7FB9CD00F51F9D /* MuseumDetailViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBE82F7FB9CD00F51F9D /* MuseumDetailViewModel.swift */; };
+		C97FBBEB2F7FB9CD00F51F9D /* MuseumDetailViewData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBEA2F7FB9CD00F51F9D /* MuseumDetailViewData.swift */; };
+		C97FBBF12F7FB9CD00F51F9D /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBEF2F7FB9CD00F51F9D /* UIView+Extension.swift */; };
+		C97FBBFC2F7FB9CD00F51F9D /* SelectMuseumCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBF72F7FB9CD00F51F9D /* SelectMuseumCoordinator.swift */; };
+		C97FBBFD2F7FB9CD00F51F9D /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBF92F7FB9CD00F51F9D /* AppDelegate.swift */; };
+		C97FBBFE2F7FB9CD00F51F9D /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = C97FBBFA2F7FB9CD00F51F9D /* SceneDelegate.swift */; };
+		C9FE450F2F802780001EB06A /* Differentiator in Frameworks */ = {isa = PBXBuildFile; productRef = C9FE450E2F802780001EB06A /* Differentiator */; };
+		C9FE45112F802780001EB06A /* RxDataSources in Frameworks */ = {isa = PBXBuildFile; productRef = C9FE45102F802780001EB06A /* RxDataSources */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		C95684F62F7FFDB60081CE5F /* SystemConfiguration.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SystemConfiguration.framework; path = System/Library/Frameworks/SystemConfiguration.framework; sourceTree = SDKROOT; };
+		C95684F82F7FFDDA0081CE5F /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
+		C95684FA2F7FFDE90081CE5F /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		C95684FC2F7FFDF40081CE5F /* DeviceCheck.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DeviceCheck.framework; path = System/Library/Frameworks/DeviceCheck.framework; sourceTree = SDKROOT; };
+		C97FBBAE2F7FB9CD00F51F9D /* MuseumsMapDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MuseumsMapDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C97FBBC72F7FB9CD00F51F9D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C97FBBC82F7FB9CD00F51F9D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C97FBBC92F7FB9CD00F51F9D /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		C97FBBD72F7FB9CD00F51F9D /* SelectMuseumViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectMuseumViewController.swift; sourceTree = "<group>"; };
+		C97FBBDA2F7FB9CD00F51F9D /* MuseumMapManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuseumMapManager.swift; sourceTree = "<group>"; };
+		C97FBBDC2F7FB9CD00F51F9D /* BottomSheetFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomSheetFactory.swift; sourceTree = "<group>"; };
+		C97FBBDE2F7FB9CD00F51F9D /* SelectionBottomSheetController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionBottomSheetController.swift; sourceTree = "<group>"; };
+		C97FBBE02F7FB9CD00F51F9D /* SelectMuseumViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectMuseumViewModel.swift; sourceTree = "<group>"; };
+		C97FBBE22F7FB9CD00F51F9D /* SelectableMapItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectableMapItem.swift; sourceTree = "<group>"; };
+		C97FBBE62F7FB9CD00F51F9D /* MuseumDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuseumDetailViewController.swift; sourceTree = "<group>"; };
+		C97FBBE82F7FB9CD00F51F9D /* MuseumDetailViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuseumDetailViewModel.swift; sourceTree = "<group>"; };
+		C97FBBEA2F7FB9CD00F51F9D /* MuseumDetailViewData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MuseumDetailViewData.swift; sourceTree = "<group>"; };
+		C97FBBEF2F7FB9CD00F51F9D /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
+		C97FBBF72F7FB9CD00F51F9D /* SelectMuseumCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectMuseumCoordinator.swift; sourceTree = "<group>"; };
+		C97FBBF92F7FB9CD00F51F9D /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C97FBBFA2F7FB9CD00F51F9D /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C97FBBAB2F7FB9CD00F51F9D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C95684EF2F7FFA740081CE5F /* RxRelay in Frameworks */,
+				C95684ED2F7FFA740081CE5F /* RxCocoa in Frameworks */,
+				C95684F12F7FFA740081CE5F /* RxSwift in Frameworks */,
+				C95684F92F7FFDDA0081CE5F /* CoreLocation.framework in Frameworks */,
+				C95684F72F7FFDB60081CE5F /* SystemConfiguration.framework in Frameworks */,
+				C9FE45112F802780001EB06A /* RxDataSources in Frameworks */,
+				C95684E72F7FF9570081CE5F /* SnapKit in Frameworks */,
+				C9FE450F2F802780001EB06A /* Differentiator in Frameworks */,
+				C95685032F8022710081CE5F /* YandexMapsMobile in Frameworks */,
+				C95684FB2F7FFDE90081CE5F /* CoreMotion.framework in Frameworks */,
+				C95684FD2F7FFDF40081CE5F /* DeviceCheck.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C95684E92F7FF9B50081CE5F /* Factories */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBDC2F7FB9CD00F51F9D /* BottomSheetFactory.swift */,
+			);
+			path = Factories;
+			sourceTree = "<group>";
+		};
+		C95684EA2F7FF9CE0081CE5F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBC72F7FB9CD00F51F9D /* Assets.xcassets */,
+				C97FBBCA2F7FB9CD00F51F9D /* LaunchScreen.storyboard */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C95684F52F7FFDB60081CE5F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C95684FC2F7FFDF40081CE5F /* DeviceCheck.framework */,
+				C95684FA2F7FFDE90081CE5F /* CoreMotion.framework */,
+				C95684F82F7FFDDA0081CE5F /* CoreLocation.framework */,
+				C95684F62F7FFDB60081CE5F /* SystemConfiguration.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C97FBBA52F7FB9CD00F51F9D = {
+			isa = PBXGroup;
+			children = (
+				C97FBBCF2F7FB9CD00F51F9D /* MuseumsMapDemo */,
+				C95684F52F7FFDB60081CE5F /* Frameworks */,
+				C97FBBAF2F7FB9CD00F51F9D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C97FBBAF2F7FB9CD00F51F9D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBAE2F7FB9CD00F51F9D /* MuseumsMapDemo.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C97FBBCF2F7FB9CD00F51F9D /* MuseumsMapDemo */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBFB2F7FB9CD00F51F9D /* App */,
+				C97FBBF82F7FB9CD00F51F9D /* Coordinators */,
+				C97FBBFF2F7FB9CD00F51F9D /* Modules */,
+				C95684E92F7FF9B50081CE5F /* Factories */,
+				C97FBBF02F7FB9CD00F51F9D /* Extensions */,
+				C95684EA2F7FF9CE0081CE5F /* Resources */,
+				C97FBBC82F7FB9CD00F51F9D /* Info.plist */,
+			);
+			path = MuseumsMapDemo;
+			sourceTree = "<group>";
+		};
+		C97FBBF02F7FB9CD00F51F9D /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBEF2F7FB9CD00F51F9D /* UIView+Extension.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		C97FBBF82F7FB9CD00F51F9D /* Coordinators */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBF72F7FB9CD00F51F9D /* SelectMuseumCoordinator.swift */,
+			);
+			path = Coordinators;
+			sourceTree = "<group>";
+		};
+		C97FBBFB2F7FB9CD00F51F9D /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBF92F7FB9CD00F51F9D /* AppDelegate.swift */,
+				C97FBBFA2F7FB9CD00F51F9D /* SceneDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		C97FBBFF2F7FB9CD00F51F9D /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBC002F7FB9CD00F51F9D /* SelectMuseum */,
+				C97FBC032F7FB9CD00F51F9D /* MuseumDetail */,
+				C97FBC042F7FB9CD00F51F9D /* Map */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		C97FBC002F7FB9CD00F51F9D /* SelectMuseum */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBD72F7FB9CD00F51F9D /* SelectMuseumViewController.swift */,
+				C97FBBE02F7FB9CD00F51F9D /* SelectMuseumViewModel.swift */,
+				C97FBBE22F7FB9CD00F51F9D /* SelectableMapItem.swift */,
+				C97FBBDE2F7FB9CD00F51F9D /* SelectionBottomSheetController.swift */,
+			);
+			path = SelectMuseum;
+			sourceTree = "<group>";
+		};
+		C97FBC032F7FB9CD00F51F9D /* MuseumDetail */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBE62F7FB9CD00F51F9D /* MuseumDetailViewController.swift */,
+				C97FBBE82F7FB9CD00F51F9D /* MuseumDetailViewModel.swift */,
+				C97FBBEA2F7FB9CD00F51F9D /* MuseumDetailViewData.swift */,
+			);
+			path = MuseumDetail;
+			sourceTree = "<group>";
+		};
+		C97FBC042F7FB9CD00F51F9D /* Map */ = {
+			isa = PBXGroup;
+			children = (
+				C97FBBDA2F7FB9CD00F51F9D /* MuseumMapManager.swift */,
+			);
+			path = Map;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C97FBBAD2F7FB9CD00F51F9D /* MuseumsMapDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C97FBBC12F7FB9CD00F51F9D /* Build configuration list for PBXNativeTarget "MuseumsMapDemo" */;
+			buildPhases = (
+				C97FBBAA2F7FB9CD00F51F9D /* Sources */,
+				C97FBBAB2F7FB9CD00F51F9D /* Frameworks */,
+				C97FBBAC2F7FB9CD00F51F9D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MuseumsMapDemo;
+			packageProductDependencies = (
+				C95684E62F7FF9570081CE5F /* SnapKit */,
+				C95684EC2F7FFA740081CE5F /* RxCocoa */,
+				C95684EE2F7FFA740081CE5F /* RxRelay */,
+				C95684F02F7FFA740081CE5F /* RxSwift */,
+				C95685022F8022710081CE5F /* YandexMapsMobile */,
+				C9FE450E2F802780001EB06A /* Differentiator */,
+				C9FE45102F802780001EB06A /* RxDataSources */,
+			);
+			productName = MuseumsMapDemo;
+			productReference = C97FBBAE2F7FB9CD00F51F9D /* MuseumsMapDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C97FBBA62F7FB9CD00F51F9D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2620;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					C97FBBAD2F7FB9CD00F51F9D = {
+						CreatedOnToolsVersion = 26.2;
+					};
+				};
+			};
+			buildConfigurationList = C97FBBA92F7FB9CD00F51F9D /* Build configuration list for PBXProject "MuseumsMapDemo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C97FBBA52F7FB9CD00F51F9D;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C95684E52F7FF9570081CE5F /* XCRemoteSwiftPackageReference "SnapKit" */,
+				C95684EB2F7FFA740081CE5F /* XCRemoteSwiftPackageReference "RxSwift" */,
+				C95685012F8022710081CE5F /* XCRemoteSwiftPackageReference "YandexMapsMobile" */,
+				C9FE450D2F802780001EB06A /* XCRemoteSwiftPackageReference "RxDataSources" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C97FBBAF2F7FB9CD00F51F9D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C97FBBAD2F7FB9CD00F51F9D /* MuseumsMapDemo */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C97FBBAC2F7FB9CD00F51F9D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C97FBBD32F7FB9CD00F51F9D /* Assets.xcassets in Resources */,
+				C97FBBD52F7FB9CD00F51F9D /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C97FBBAA2F7FB9CD00F51F9D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C97FBBD82F7FB9CD00F51F9D /* SelectMuseumViewController.swift in Sources */,
+				C97FBBE72F7FB9CD00F51F9D /* MuseumDetailViewController.swift in Sources */,
+				C97FBBDF2F7FB9CD00F51F9D /* SelectionBottomSheetController.swift in Sources */,
+				C97FBBFC2F7FB9CD00F51F9D /* SelectMuseumCoordinator.swift in Sources */,
+				C97FBBFD2F7FB9CD00F51F9D /* AppDelegate.swift in Sources */,
+				C97FBBFE2F7FB9CD00F51F9D /* SceneDelegate.swift in Sources */,
+				C97FBBE92F7FB9CD00F51F9D /* MuseumDetailViewModel.swift in Sources */,
+				C97FBBEB2F7FB9CD00F51F9D /* MuseumDetailViewData.swift in Sources */,
+				C97FBBDD2F7FB9CD00F51F9D /* BottomSheetFactory.swift in Sources */,
+				C97FBBF12F7FB9CD00F51F9D /* UIView+Extension.swift in Sources */,
+				C97FBBE12F7FB9CD00F51F9D /* SelectMuseumViewModel.swift in Sources */,
+				C97FBBE32F7FB9CD00F51F9D /* SelectableMapItem.swift in Sources */,
+				C97FBBDB2F7FB9CD00F51F9D /* MuseumMapManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		C97FBBCA2F7FB9CD00F51F9D /* LaunchScreen.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				C97FBBC92F7FB9CD00F51F9D /* Base */,
+			);
+			name = LaunchScreen.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		C97FBBC22F7FB9CD00F51F9D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MuseumsMapDemo/Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "We use your location to show your position on the map.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.grigory.museumsMapDemo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C97FBBC32F7FB9CD00F51F9D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MuseumsMapDemo/Info.plist;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "We use your location to show your position on the map.";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.grigory.museumsMapDemo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C97FBBC42F7FB9CD00F51F9D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C97FBBC52F7FB9CD00F51F9D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C97FBBA92F7FB9CD00F51F9D /* Build configuration list for PBXProject "MuseumsMapDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C97FBBC42F7FB9CD00F51F9D /* Debug */,
+				C97FBBC52F7FB9CD00F51F9D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C97FBBC12F7FB9CD00F51F9D /* Build configuration list for PBXNativeTarget "MuseumsMapDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C97FBBC22F7FB9CD00F51F9D /* Debug */,
+				C97FBBC32F7FB9CD00F51F9D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C95684E52F7FF9570081CE5F /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.1;
+			};
+		};
+		C95684EB2F7FFA740081CE5F /* XCRemoteSwiftPackageReference "RxSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ReactiveX/RxSwift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.10.2;
+			};
+		};
+		C95685012F8022710081CE5F /* XCRemoteSwiftPackageReference "YandexMapsMobile" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/c-villain/YandexMapsMobile.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.23.0;
+			};
+		};
+		C9FE450D2F802780001EB06A /* XCRemoteSwiftPackageReference "RxDataSources" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/RxSwiftCommunity/RxDataSources.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C95684E62F7FF9570081CE5F /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C95684E52F7FF9570081CE5F /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+		C95684EC2F7FFA740081CE5F /* RxCocoa */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C95684EB2F7FFA740081CE5F /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxCocoa;
+		};
+		C95684EE2F7FFA740081CE5F /* RxRelay */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C95684EB2F7FFA740081CE5F /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxRelay;
+		};
+		C95684F02F7FFA740081CE5F /* RxSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C95684EB2F7FFA740081CE5F /* XCRemoteSwiftPackageReference "RxSwift" */;
+			productName = RxSwift;
+		};
+		C95685022F8022710081CE5F /* YandexMapsMobile */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C95685012F8022710081CE5F /* XCRemoteSwiftPackageReference "YandexMapsMobile" */;
+			productName = YandexMapsMobile;
+		};
+		C9FE450E2F802780001EB06A /* Differentiator */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C9FE450D2F802780001EB06A /* XCRemoteSwiftPackageReference "RxDataSources" */;
+			productName = Differentiator;
+		};
+		C9FE45102F802780001EB06A /* RxDataSources */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C9FE450D2F802780001EB06A /* XCRemoteSwiftPackageReference "RxDataSources" */;
+			productName = RxDataSources;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C97FBBA62F7FB9CD00F51F9D /* Project object */;
+}
