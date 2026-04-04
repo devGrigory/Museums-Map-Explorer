@@ -15,7 +15,7 @@ final class MuseumMapManager: NSObject {
     private var mapView: YMKMapView
     private var viewModel: SelectMuseumViewModel
     private var selectedPoint: YMKPoint?
-    private var multiplier: Float = Constants.defaultMultiplier
+    private var multiplier: Float = Constants.Map.defaultMultiplier
     private var initialZoom: Float?
     
     weak var delegate: MuseumMapManagerDelegate?
@@ -44,7 +44,7 @@ final class MuseumMapManager: NSObject {
     // MARK: - Private Setup
     private func setupMapGestures() {
         let omMapTapRecognizer = UITapGestureRecognizer(target: self, action: #selector(handleTapOnMap))
-        omMapTapRecognizer.numberOfTapsRequired = Constants.requiredTapNumbers
+        omMapTapRecognizer.numberOfTapsRequired = Constants.Map.requiredTapNumbers
         mapView.addGestureRecognizer(omMapTapRecognizer)
         
         let panGesture = UIPanGestureRecognizer(target: self, action: #selector(handlePanOnMap))
@@ -58,10 +58,10 @@ final class MuseumMapManager: NSObject {
     private func addStorePlacemarkToMap(store: SelectableMapItem) {
         let map = mapView.mapWindow.map
         /// 1. Configure the SF Symbol (Location pin, for example)
-        let config = UIImage.SymbolConfiguration(pointSize: 24, weight: .bold, scale: .medium)
+        let config = UIImage.SymbolConfiguration(pointSize: Constants.Map.Icons.pinPointSize, weight: .bold, scale: .medium)
         
         /// 2. Create the image with a specific system name and color
-        guard let imagePin = UIImage(systemName: Constants.museumIconName, withConfiguration: config)?
+        guard let imagePin = UIImage(systemName: Constants.UI.museumIconName, withConfiguration: config)?
             .withTintColor(.systemBlue, renderingMode: .alwaysOriginal) else { return }
         let placemark = map.mapObjects.addPlacemark()
         
@@ -105,18 +105,18 @@ final class MuseumMapManager: NSObject {
         guard let selectedPoint = selectedPoint else {
             map.move(
                 with: cameraPosition,
-                animation: YMKAnimation(type: .smooth, duration: 0.3),
+                animation: YMKAnimation(type: .smooth, duration: Constants.Map.Animation.smoothDuration),
                 cameraCallback: nil
             )
             return
         }
         
-        let metersPerPixel = 156543.03392 *
-        cos(selectedPoint.latitude * .pi / 180) /
+        let metersPerPixel = Constants.Map.Math.earthCircumferenceMeters *
+        cos(selectedPoint.latitude * .pi / Constants.Map.heightDegrees) /
         pow(2.0, Double(zoomLevel))
         
-        let metersOffset = Double(Constants.selectedPointOffsetMeters) * metersPerPixel
-        let latitudeOffset = metersOffset / 111_320.0
+        let metersOffset = Double(Constants.Map.selectedPointOffsetMeters) * metersPerPixel
+        let latitudeOffset = metersOffset / Constants.Map.Math.metersPerDegreeLat
         
         let selectedYMKPoint = YMKPoint(latitude: selectedPoint.latitude - latitudeOffset, longitude: selectedPoint.longitude)
         let selectedPosition = YMKCameraPosition(
@@ -124,7 +124,7 @@ final class MuseumMapManager: NSObject {
             zoom: zoomLevel, azimuth: 0, tilt: 0)
         map.move(
             with: selectedPosition,
-            animation: YMKAnimation(type: .smooth, duration: 0.3),
+            animation: YMKAnimation(type: .smooth, duration: Constants.Map.Animation.smoothDuration),
             cameraCallback: nil
         )
     }
@@ -133,19 +133,19 @@ final class MuseumMapManager: NSObject {
         let visibleAreaWidth = visibleArea.northEast.longitude - visibleArea.southWest.longitude
         let visibleAreaHeight = visibleArea.northEast.latitude - visibleArea.southWest.latitude
         
-        let widthZoomLevel = log2(Constants.mapWidthDegrees / visibleAreaWidth)
-        let heightZoomLevel = log2(Constants.mapHeightDegrees / visibleAreaHeight)
+        let widthZoomLevel = log2(Constants.Map.widthDegrees / visibleAreaWidth)
+        let heightZoomLevel = log2(Constants.Map.heightDegrees / visibleAreaHeight)
         
         let zoomLevel = min(widthZoomLevel, heightZoomLevel)
         /// Assuming 1 to 19 is the zoom range
-        let limitedZoomLevel = Float(max(min(zoomLevel, 19.0), 1.0))
+        let limitedZoomLevel = Float(max(min(zoomLevel, Constants.Map.Math.maxZoom), Constants.Map.Math.minZoom))
         
         return limitedZoomLevel
     }
     
     // MARK: - Map Interaction
     @objc func handleTapOnMap(_ gesture: UITapGestureRecognizer) {
-        multiplier += Constants.multiplierStep
+        multiplier += Constants.Map.multiplierStep
         guard let point = selectedPoint else {
             setupLocations(point: nil, multiplier: multiplier)
             return
@@ -197,13 +197,13 @@ final class MuseumMapManager: NSObject {
         
         /// Convert screen movement (points) → meters on earth surface
         /// Formula depends on latitude (because Earth is spherical) and zoom level
-        let metersPerPoint = 156543.03392 * cos(center.latitude * .pi / 180) / pow(2, Double(currentZoom))
+        let metersPerPoint = Constants.Map.Math.earthCircumferenceMeters * cos(center.latitude * .pi / Constants.Map.heightDegrees) / pow(2, Double(currentZoom))
         /// Convert vertical movement (Y) → latitude shift
         /// 111_320 meters ≈ 1 degree of latitude
-        let latitudeDelta = -Double(translation.y) * metersPerPoint / 111_320
+        let latitudeDelta = -Double(translation.y) * metersPerPoint / Constants.Map.Math.earthCircumferenceMeters
         /// Convert horizontal movement (X) → longitude shift
         /// Adjusted by cosine(latitude) because longitude distance shrinks near poles
-        let longitudeDelta = Double(translation.x) * metersPerPoint / (111_320 * cos(center.latitude * .pi / 180))
+        let longitudeDelta = Double(translation.x) * metersPerPoint / (Constants.Map.Math.earthCircumferenceMeters * cos(center.latitude * .pi / Constants.Map.heightDegrees))
         /// Calculate new map center after applying translation
         let newTarget = YMKPoint(latitude: center.latitude - latitudeDelta, longitude: center.longitude - longitudeDelta)
         /// Move camera to new position while preserving zoom, rotation, and tilt
@@ -232,7 +232,7 @@ final class MuseumMapManager: NSObject {
 extension MuseumMapManager: YMKMapObjectTapListener {
     func onMapObjectTap(with mapObject: YMKMapObject, point: YMKPoint) -> Bool {
         if multiplier == 1.0 {
-            multiplier += Constants.multiplierStep
+            multiplier += Constants.Map.multiplierStep
         }
         setupLocations(point: point, multiplier: multiplier)
         selectedPoint = point

@@ -11,19 +11,6 @@ import RxCocoa
 import SnapKit
 
 final class SelectionBottomSheetController: UIViewController {
-    // MARK: - Constants
-    private enum Constants {
-        static let cellId = "Cell"
-        static let headerTitle = "Select a museum"
-        static let buttonTitle = "Select museum"
-        static let headerTopOffset: CGFloat = 12
-        static let spacing: CGFloat = 12
-        static let buttonHeight: CGFloat = 50
-        static let horizontalInset: CGFloat = 16
-        static let bottomInset: CGFloat = 12
-        static let tableBottomInset: CGFloat = 80
-        static let dividerHeight: CGFloat = 1
-    }
     
     // MARK: - UI
     let tableView: UITableView = {
@@ -37,14 +24,14 @@ final class SelectionBottomSheetController: UIViewController {
         let button = UIButton(type: .system)
         button.backgroundColor = .black
         button.setTitleColor(.white, for: .normal)
-        button.layer.cornerRadius = 12
-        button.titleLabel?.font = .boldSystemFont(ofSize: 16)
+        button.layer.cornerRadius = Constants.UI.cornerRadius
+        button.titleLabel?.font = Constants.Typography.buttonFont
         return button
     }()
     
     private let headerLabel: UILabel = {
         let label = UILabel()
-        label.font = .systemFont(ofSize: 20, weight: .bold)
+        label.font = Constants.Typography.headerFont
         label.textColor = .label
         return label
     }()
@@ -62,7 +49,7 @@ final class SelectionBottomSheetController: UIViewController {
         topDivider.snp.makeConstraints { make in
             make.leading.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
-            make.height.equalTo(Constants.dividerHeight)
+            make.height.equalTo(Constants.BottomSheet.dividerHeight)
         }
         
         return view
@@ -97,8 +84,8 @@ private extension SelectionBottomSheetController {
     func setupUI() {
         view.backgroundColor = .systemBackground
         
-        headerLabel.text = Constants.headerTitle
-        actionButton.setTitle(Constants.buttonTitle, for: .normal)
+        headerLabel.text = Constants.BottomSheet.headerTitle
+        actionButton.setTitle(Constants.BottomSheet.buttonTitle, for: .normal)
         
         setupTableView()
         setupButton()
@@ -107,8 +94,8 @@ private extension SelectionBottomSheetController {
     
     func setupTableView() {
         tableView.register(UITableViewCell.self,
-                           forCellReuseIdentifier: Constants.cellId)
-        tableView.contentInset.bottom = Constants.tableBottomInset
+                           forCellReuseIdentifier: Constants.BottomSheet.cellId)
+        tableView.contentInset.bottom = Constants.BottomSheet.tableBottomInset
     }
     
     func setupButton() {
@@ -122,20 +109,20 @@ private extension SelectionBottomSheetController {
         view.addSubviews(headerLabel, tableView, actionButton)
         
         headerLabel.snp.makeConstraints { make in
-            make.top.equalToSuperview().offset(Constants.headerTopOffset)
+            make.top.equalToSuperview().offset(Constants.BottomSheet.headerTopOffset)
             make.centerX.equalToSuperview()
         }
         
         tableView.snp.makeConstraints { make in
-            make.top.equalTo(headerLabel.snp.bottom).offset(Constants.spacing)
+            make.top.equalTo(headerLabel.snp.bottom).offset(Constants.BottomSheet.spacing)
             make.leading.trailing.equalToSuperview()
             make.bottom.equalToSuperview()
         }
         
         actionButton.snp.makeConstraints { make in
-            make.leading.trailing.equalToSuperview().inset(Constants.horizontalInset)
-            make.bottom.equalTo(view.safeAreaLayoutGuide).inset(Constants.bottomInset)
-            make.height.equalTo(Constants.buttonHeight)
+            make.leading.trailing.equalToSuperview().inset(Constants.BottomSheet.horizontalInset)
+            make.bottom.equalTo(view.safeAreaLayoutGuide).inset(Constants.BottomSheet.bottomInset)
+            make.height.equalTo(Constants.BottomSheet.buttonHeight)
         }
     }
     
@@ -144,7 +131,7 @@ private extension SelectionBottomSheetController {
             x: 0,
             y: 0,
             width: tableView.frame.width,
-            height: Constants.dividerHeight
+            height: Constants.BottomSheet.dividerHeight
         )
         tableView.tableHeaderView = headerContainer
     }
@@ -160,7 +147,7 @@ private extension SelectionBottomSheetController {
     // MARK: - Binding
     func bind() {
         data
-            .bind(to: tableView.rx.items(cellIdentifier: Constants.cellId)) { [weak self] _, item, cell in
+            .bind(to: tableView.rx.items(cellIdentifier: Constants.BottomSheet.cellId)) { [weak self] _, item, cell in
                 guard let self else { return }
                 
                 let isSelected = self.selectedItem?.id == item.id
@@ -169,8 +156,8 @@ private extension SelectionBottomSheetController {
                 cell.selectionStyle = .none
                 
                 cell.textLabel?.font = isSelected
-                ? .boldSystemFont(ofSize: 16)
-                : .systemFont(ofSize: 16)
+                ? Constants.Typography.cellMainFont
+                : Constants.Typography.cellSecondaryFont
                 
                 cell.textLabel?.textColor = isSelected
                 ? .label

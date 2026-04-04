@@ -62,7 +62,7 @@ final class BottomSheetFactoryImpl: BottomSheetFactory {
     private func configurePresentation(_ sheet: SelectionBottomSheetController) {
         if let sheetController = sheet.sheetPresentationController {
             let detent = UISheetPresentationController.Detent.custom {
-                _ in Constants.bottomSheetHeight
+                _ in Constants.UI.bottomSheetHeight
             }
             
             sheetController.detents = [detent]
