@@ -1,0 +1,27 @@
+# Xcode
+build/
+DerivedData/
+*.hmap
+*.ipa
+*.xcuserstate
+project.xcworkspace/xcuserdata/
+*.xcuserdatad
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# CocoaPods
+Pods/
+
+# Yandex Maps SDK & Caches
+.DS_Store
+*.cache
+*.offline_map
+
+# Security (for your API Keys)
+Secrets.plist
+Keys.swift
